@@ -136,8 +136,8 @@ client.post('/tools/webpack-zip', data={'map_url': 'https://host/app.js.map'})
 
 **Usage**
 ```bash
-npm --prefix frontend install
-npm --prefix frontend run lint
+npm install
+npm run lint
 ```
 **Expected Output**
 - No lint errors reported. Checks both Stylelint rules and inline-style detection.

@@ -7,6 +7,7 @@ This document describes the HTTP endpoints exposed by the Flask application. All
 - POST endpoints expect form data unless otherwise indicated.
 - JSON responses are returned only from a few routes as noted.
 - Successful POST requests typically redirect back to `/` with a flash message.
+- The `RETRORECON_DB_DIR` environment variable sets where databases are stored.
 
 ## Routes
 
@@ -257,6 +258,23 @@ Parameter:
 curl -X POST -F "db_file=@existing.db" http://localhost:5000/load_db
 ```
 
+### `GET /stored_dbs`
+List database files available on the server.
+
+```
+curl http://localhost:5000/stored_dbs
+```
+
+### `POST /load_saved_db`
+Load an existing database stored on the server.
+
+Parameter:
+- `db_name` – filename returned by `/stored_dbs`.
+
+```
+curl -X POST -d "db_name=project" http://localhost:5000/load_saved_db
+```
+
 ### `GET /save_db`
 Download the currently loaded database. Use the optional `name` query parameter to specify the download filename.
 
@@ -311,10 +329,10 @@ curl http://localhost:5000/export_notes
 Run the helper script to generate a Postman collection from the application's route map:
 
 ```
-python scripts/generate_postman_collection.py > tests/postman/retrorecon.postman.json
+python scripts/generate_postman_collection.py > retrorecon.postman.json
 ```
 
-Import the resulting `tests/postman/retrorecon.postman.json` file into Postman and set the `base_url` variable to your server address.
+Import the resulting `retrorecon.postman.json` file into Postman and set the `base_url` variable to your server address.
 
 ### `GET /site2zip`
 Serve the Site2Zip overlay for capturing a full page snapshot.

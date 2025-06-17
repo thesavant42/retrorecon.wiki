@@ -46,8 +46,8 @@ The CDX API is powerful but not particularly robust and not the fastest, and a s
 - Inline and bulk tag management
 - Bulk actions with "select all visible" or "select all matching"
 - Quick OSINT links for each URL (Wayback, Shodan, VirusTotal, Google, GitHub, crt.sh)
-- Download, load or create databases from the menu, including naming your new
-  database
+- Download, create or switch between databases from the menu, including naming
+  new ones
 - Rename the current database without leaving the application
 - Remembers and reloads the most recently used database on launch
 - Theme switching via Menu dropdown with optional background image toggle
@@ -76,8 +76,6 @@ python scripts/init_db.py  # initialize wabax.db
 python app.py
 # Optionally set RETRORECON_DB to open a specific database on launch
 # RETRORECON_DB=dsprings.db python app.py
-# Store all databases in a custom directory
-# RETRORECON_DB_DIR=/path/to/dbs python app.py
 # Enable verbose logging by setting RETRORECON_LOG_LEVEL
 # RETRORECON_LOG_LEVEL=DEBUG python app.py
 ```
@@ -123,9 +121,8 @@ the container.
 3. Use the search box and tag filters to narrow results.
 4. Add or remove tags individually or use the bulk actions.
 5. Save the current database, load another or start a new one (and give it a
-   name) using the menu. You can also rename the active database or select from
-   previously saved files listed under **Load Saved**.
-6. Databases are stored in the directory from `RETRORECON_DB_DIR` if set.
+   name) using the menu. You can also rename the active database from the same
+   dropdown.
 6. When you relaunch the app, it automatically reloads the last database you used.
 7. Save frequent tag searches with the **Save Tag** button or via the `/saved_tags` API.
 8. Adjust panel opacity and text size from the **Edit** menu or using the `/set_panel_opacity` and `/set_font_size` endpoints.

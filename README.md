@@ -51,7 +51,7 @@ The CDX API is powerful but not particularly robust and not the fastest, and a s
   new ones
 - Rename the current database without leaving the application
 - Remembers and reloads the most recently used database on launch
-- **Project Dashboard** landing page summarizing domains and module counts
+- **Project Overview** page summarizing domains and module counts
 - Theme switching via Menu dropdown with optional background image toggle
 - Optional theming via CSS files in `static/themes/`, including a dark OpenAI-inspired style and hundreds of Midnight City combinations (generated via `scripts/generate_midnight_themes.py`)
 - Browser-side search history for quick queries
@@ -100,9 +100,8 @@ If screenshot capture shows a placeholder image, Playwright may not have the Chr
 Run `python -m playwright install` to download the browsers. If you previously
 set the `PLAYWRIGHT_BROWSERS_PATH` environment variable, remove it so Playwright
 can use its default location. Alternatively set `PLAYWRIGHT_CHROMIUM_PATH` to an
-existing Chrome executable. You can also assign a path to
-`retrorecon.screenshot_service.executable_path` before calling screenshot
-functions to override the Chromium binary.
+existing Chrome executable. You can also assign a path to `app.executablePath`
+before calling screenshot functions to override the Chromium binary.
 
 ### Secrets File
 Create a `secrets.json` file alongside `app.py` to store sensitive values like
@@ -147,17 +146,15 @@ To push a new image without cutting a release, trigger the **Dev Docker Deploy**
 workflow from the Actions tab. Provide the desired tag (defaults to `edge`) and
 GitHub will build and push the Docker image.
 
-To push from a Windows machine without relying on Python, use the batch script:
+To run the helper script locally on Windows with Docker Desktop:
 
 ```cmd
 set DOCKERHUB_USERNAME=yourname
 set DOCKERHUB_PAT=yourtoken
-scripts\deploy_docker.bat
+python scripts/deploy_docker.py
 ```
 
-`IMAGE_TAG` defaults to `edge`; set it to another value to push a custom tag. The
-cross‑platform `scripts/deploy_docker.py` remains available for Unix-like
-systems.
+`IMAGE_TAG` defaults to `edge`; set it to another value to push a custom tag.
 
 ## Usage
 1. **Import from CDX**: enter a domain to fetch URLs from the Wayback API.

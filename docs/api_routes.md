@@ -364,7 +364,6 @@ Parameters:
 - `url` – page to fetch.
 - `agent` – optional user agent (`android`, `bot` or blank for desktop).
 - `spoof_referrer` – set to `1` to spoof the referrer header.
-The resulting record logs the HTTP status and resolved IPs for the initial request.
 
 ```
 curl -X POST -d "url=https://example.com" http://localhost:5000/tools/site2zip
@@ -467,7 +466,6 @@ Parameters:
 - `url` – target URL.
 - `user_agent` – optional agent string.
 - `spoof_referrer` – `1` to spoof the referrer header.
-The screenshot record stores the HTTP status and resolved IP addresses used for the request.
 
 ```
 curl -X POST -d "url=https://example.com" http://localhost:5000/tools/screenshot
@@ -475,7 +473,6 @@ curl -X POST -d "url=https://example.com" http://localhost:5000/tools/screenshot
 
 ### `GET /screenshots`
 List captured screenshots as JSON.
-Each object includes `status_code` and `ip_addresses` fields.
 
 ```
 curl http://localhost:5000/screenshots
@@ -589,25 +586,25 @@ curl -L "http://localhost:5000/download_layer?image=ubuntu:latest&digest=sha256:
 ```
 Include `insecure=1` when downloading from insecure registries.
 
-### `GET /registry_viewer`
-Serve the Registry Explorer overlay.
+### `GET /oci_explorer`
+Serve the OCI Explorer overlay.
 
 ```
-curl http://localhost:5000/registry_viewer
+curl http://localhost:5000/oci_explorer
 ```
 
-### `GET /tools/registry_viewer`
-Full-page Registry Explorer.
+### `GET /tools/oci_explorer`
+Full-page OCI Explorer.
 
 ```
-curl http://localhost:5000/tools/registry_viewer
+curl http://localhost:5000/tools/oci_explorer
 ```
 
-### `GET /registry_explorer`
+### `GET /oci_explorer_api`
 Query manifest information for an image.
 
 ```
-curl -G --data-urlencode "image=ubuntu:latest" http://localhost:5000/registry_explorer
+curl -G --data-urlencode "image=ubuntu:latest" http://localhost:5000/oci_explorer_api
 ```
 
 Pass `insecure=1` to disable TLS validation or when connecting to self-signed registries.

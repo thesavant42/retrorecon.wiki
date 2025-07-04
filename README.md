@@ -78,12 +78,18 @@ These scripts export `RETRORECON_LISTEN` so `app.py` binds accordingly.
 
 `launch_app.sh` and `launch_app.bat` previously started the vendored Model
 Context Protocol server. This logic now lives inside the Flask application.
-Whenever a database is loaded or switched RetroRecon uses the built-in
-`RetroReconMCPServer` class pointing at the active database. No external
-process is launched; all communication happens directly in Python.
+Whenever a database is loaded or switched RetroRecon launches
+`mcp-server-sqlite` as a subprocess on port `12346` pointing at the active
+database. The server is terminated automatically when the app shuts down.
 
-You may mention in your system prompt that an MCP server is available within
-the application for executing safe SQL queries against the current database.
+LLMs can connect to MCP at `127.0.0.1:12346`. Include a line such as:
+
+```
+You have access to the currently loaded retrorecon SQLite database via MCP at
+127.0.0.1:12346. Use this endpoint for SQL queries.
+```
+
+in your system prompt or tool configuration.
 
 If dependency installation fails, delete the virtual environment directory and
 rerun the launch script.
